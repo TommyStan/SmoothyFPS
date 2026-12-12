@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Smoothy FPS — Flat Frame Times. Built for Gamers.</title>
   <meta name="description" content="Empirical Windows 11 frame-time analyzer, 10 Hz stutter root-cause diagnostic tool, guided UE4/UE5 Engine.ini A/B tester, and VRR-safe RTSS FPS-cap optimizer powered by Intel PresentMon." />
+  <meta property="og:title" content="Smoothy FPS — Flat Frame Times. Built for Gamers." />
+  <meta property="og:description" content="Empirical Windows 11 frame-time analyzer, 10 Hz stutter root-cause engine, and VRR-safe RTSS FPS-cap optimizer powered by Intel PresentMon." />
+  <meta property="og:image" content="https://tommystan.github.io/SmoothyFPS/assets/cover.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Smoothy FPS — Flat Frame Times. Built for Gamers." />
+  <meta name="twitter:image" content="https://tommystan.github.io/SmoothyFPS/assets/cover.png" />
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,11 +30,10 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#promo">Watch Video</a>
         <a href="#pillars">Why Smoothy FPS</a>
         <a href="#features">Features</a>
         <a href="#safety">Anti-Cheat Safety</a>
-        <a href="#quickstart">Quick Start</a>
-        <a href="https://github.com/TommyStan/SmoothyFPS" target="_blank" rel="noopener">GitHub</a>
         <a href="#faq">FAQ</a>
       </nav>
 
@@ -115,6 +121,41 @@
               <div class="stat-label">Jitter StdDev</div>
               <div id="statJitter" class="stat-val" style="color: var(--emerald);">0.34 ms</div>
               <div class="stat-sub">VRR Clamped</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 30-Second Promo Video & Visual Gallery -->
+    <section id="promo">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">30-Second Overview</span>
+          <h2>See Smoothy FPS in Action</h2>
+          <p>Watch how Smoothy FPS captures PresentMon ETW telemetry, pinpoints stutter root causes at 10 Hz, and locks flat VRR frame pacing in 30 seconds.</p>
+        </div>
+
+        <div class="video-frame">
+          <video controls playsinline preload="metadata" poster="assets/preview.png">
+            <source src="assets/promo.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video. <a href="assets/promo.mp4">Download the 30s promo video (MP4)</a>.
+          </video>
+        </div>
+
+        <div class="media-gallery">
+          <div class="media-card">
+            <img src="assets/cover.png" alt="Smoothy FPS Widescreen Cover Banner" loading="lazy" />
+            <div class="media-card-meta">
+              <span>Widescreen Cover (1600×400)</span>
+              <a href="assets/cover.png" target="_blank" rel="noopener">Open Full Size ↗</a>
+            </div>
+          </div>
+          <div class="media-card">
+            <img src="assets/showcase.png" alt="Smoothy FPS Square Showcase Card" loading="lazy" style="max-height: 220px; object-fit: contain; background: #060911;" />
+            <div class="media-card-meta">
+              <span>Showcase Card (1200×1200)</span>
+              <a href="assets/showcase.png" target="_blank" rel="noopener">Open Full Size ↗</a>
             </div>
           </div>
         </div>
