@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#060911" />
   <title>Smoothy FPS — Flat Frame Times. Built for Gamers.</title>
   <meta name="description" content="Empirical Windows 11 frame-time analyzer, 10 Hz stutter root-cause diagnostic tool, guided UE4/UE5 Engine.ini A/B tester, and VRR-safe RTSS FPS-cap optimizer powered by Intel PresentMon." />
   <meta property="og:title" content="Smoothy FPS — Flat Frame Times. Built for Gamers." />
@@ -38,13 +39,31 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="https://github.com/TommyStan/SmoothyFPS" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub</a>
-        <a href="#download" class="btn btn-primary btn-sm">
+        <a href="https://github.com/TommyStan/SmoothyFPS" target="_blank" rel="noopener" class="btn btn-secondary btn-sm hide-xs">GitHub</a>
+        <a href="#download" class="btn btn-primary btn-sm nav-dl-btn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Download v1.0.0
+          <span>Download</span><span class="hide-xs"> v1.0.0</span>
         </a>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg class="icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
       </div>
     </div>
+
+    <!-- Mobile Slide-Down Drawer -->
+    <nav id="mobileMenu" class="mobile-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="#promo">Watch 30s Video</a>
+        <a href="#pillars">Why Smoothy FPS</a>
+        <a href="#features">Features</a>
+        <a href="#safety">Anti-Cheat Safety</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/TommyStan/SmoothyFPS" target="_blank" rel="noopener">GitHub Repository ↗</a>
+        <a href="#download" class="btn btn-primary mobile-drawer-cta">Download Smoothy FPS v1.0.0</a>
+      </div>
+    </nav>
   </header>
 
   <main id="top">
