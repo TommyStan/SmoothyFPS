@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smoothy FPS — Flat Frame Times. Built for Gamers.</title>
+  <meta name="description" content="Empirical Windows 11 frame-time analyzer, 10 Hz stutter root-cause diagnostic tool, guided UE4/UE5 Engine.ini A/B tester, and VRR-safe RTSS FPS-cap optimizer powered by Intel PresentMon." />
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grid-backdrop" aria-hidden="true"></div>
+
+  <!-- Sticky Glass Navbar (AtlasOS-inspired) -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="assets/app_icon.png" alt="Smoothy FPS Icon" />
+        <span>Smoothy FPS</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#pillars">Why Smoothy FPS</a>
+        <a href="#features">Features</a>
+        <a href="#safety">Anti-Cheat Safety</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="https://github.com/TommyStan/SmoothyFPS" target="_blank" rel="noopener">GitHub</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://github.com/TommyStan/SmoothyFPS" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub</a>
+        <a href="#download" class="btn btn-primary btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download v1.0.0
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow-pill">
+            <span class="eyebrow-dot"></span>
+            Windows 11 x64 • Powered by Intel PresentMon + RTSS
+          </div>
+
+          <h1>
+            Flat Frame Times.<br />
+            <span class="gradient-text">Built for Gamers.</span>
+          </h1>
+
+          <p class="hero-lead">
+            Stop guessing why your games stutter. <strong>Smoothy FPS</strong> captures real PresentMon ETW frame telemetry, pinpoints the exact root cause at 10 Hz, calculates VRR-safe RTSS caps, and empirically A/B tests tweaks — without touching anti-cheat games.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="https://github.com/TommyStan/SmoothyFPS/releases/download/v1.0.0/SmoothyFPS-v1.0.0-win-x64.zip" class="btn btn-primary btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download for Windows 11
+            </a>
+            <a href="#features" class="btn btn-secondary btn-lg">Explore Features</a>
+          </div>
+
+          <div class="hero-meta">
+            <span><strong>v1.0.0</strong> Self-Contained x64</span>
+            <span>•</span>
+            <span><strong>69.7 MB</strong> ZIP (No .NET install required)</span>
+            <span>•</span>
+            <span><strong>Zero</strong> background telemetry</span>
+          </div>
+        </div>
+
+        <!-- Interactive Live Frame-Time Pacing Demo -->
+        <div class="demo-card" aria-label="Interactive Frame-Time Demo">
+          <div class="demo-header">
+            <div class="demo-title">
+              <img src="assets/app_icon.png" alt="" />
+              <span>Live Frame-Time Pacing Preview</span>
+            </div>
+            <div class="mode-toggle" role="group" aria-label="Pacing mode">
+              <button type="button" class="mode-btn" data-mode="uncapped">Uncapped</button>
+              <button type="button" class="mode-btn active" data-mode="capped">Smoothy RTSS Cap</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="frametimeCanvas"></canvas>
+            <div id="canvasBadge" class="canvas-badge">Balanced RTSS Cap • 135 FPS</div>
+          </div>
+
+          <div class="demo-stats">
+            <div class="stat-box">
+              <div class="stat-label">Avg FPS</div>
+              <div id="statAvg" class="stat-val" style="color: var(--cyan);">135.0</div>
+              <div class="stat-sub">PresentMon ETW</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">1% Low (P99)</div>
+              <div id="statLow1" class="stat-val" style="color: var(--emerald);">131.6</div>
+              <div class="stat-sub">Tail smoothness</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">0.1% Low</div>
+              <div id="statLow01" class="stat-val" style="color: var(--cyan);">124.2</div>
+              <div class="stat-sub">Worst hitches</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Jitter StdDev</div>
+              <div id="statJitter" class="stat-val" style="color: var(--emerald);">0.34 ms</div>
+              <div class="stat-sub">VRR Clamped</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Pillars (AtlasOS 3-Card Bento) -->
+    <section id="pillars">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Core Pillars</span>
+          <h2>Real Telemetry. Zero Placebo Tweaks.</h2>
+          <p>Inspired by empirical benchmarking methodology: measure first, diagnose the actual bottleneck, apply targeted fixes, and verify the delta.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="card">
+            <div class="icon-chip">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <h3>VRR-Safe Smart Cap Advisor</h3>
+            <p>Reads your primary monitor's exact refresh rate via Win32 <code class="mono">EnumDisplaySettings</code> and clamps Ultra-Flat (P99.3), Balanced (P98.5), and Max Sustained (P95.0) RTSS caps to <code class="mono">RefreshRate - 3</code> so G-Sync/FreeSync never disengages.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-chip amber">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <h3>10 Hz Stutter Root-Cause Engine</h3>
+            <p>Runs alongside PresentMon at 10 Hz, aligning every frame spike (&gt;2x median) to a ±150 ms window to pinpoint <strong>VRAM Pressure</strong>, <strong>Disk I/O Streaming</strong>, <strong>Background CPU culprits</strong> (by exact <code class="mono">.exe</code>), or <strong>Shader/Engine hitches</strong>.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-chip emerald">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Anti-Cheat Safe by Design</h3>
+            <p>A strict built-in guardrail blocks process priority and CPU affinity changes on kernel/user-mode anti-cheat titles (Vanguard, EAC, BattlEye) while keeping PresentMon capture and RTSS <code class="mono">.cfg</code> caps completely safe.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Feature Suite Interactive Switcher -->
+    <section id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Complete Toolkit</span>
+          <h2>Everything You Need in One Dark Fluent App</h2>
+          <p>Click through each module inside Smoothy FPS to see how it turns raw frame times into measurable smoothness.</p>
+        </div>
+
+        <div class="suite-shell">
+          <div class="suite-tabs" role="tablist" aria-label="Smoothy FPS Modules">
+            <button type="button" class="suite-tab active" data-tab="capture" role="tab">
+              <span class="suite-tab-title">Live Capture &amp; Cap Tiers</span>
+              <span class="suite-tab-sub">F9 hotkey, PresentMon ETW, 1-click RTSS</span>
+            </button>
+            <button type="button" class="suite-tab" data-tab="stutter" role="tab">
+              <span class="suite-tab-title">10 Hz Stutter Diagnostics</span>
+              <span class="suite-tab-sub">±150 ms attribution &amp; Cap Verdict</span>
+            </button>
+            <button type="button" class="suite-tab" data-tab="compare" role="tab">
+              <span class="suite-tab-title">Multi-Run Compare &amp; Cards</span>
+              <span class="suite-tab-sub">4-run overlay, averaging, PNG export</span>
+            </button>
+            <button type="button" class="suite-tab" data-tab="tweaks" role="tab">
+              <span class="suite-tab-title">Guided UE4/UE5 Tweak Tester</span>
+              <span class="suite-tab-sub">2-pass A/B verdict &amp; Engine.ini backups</span>
+            </button>
+            <button type="button" class="suite-tab" data-tab="profiles" role="tab">
+              <span class="suite-tab-title">Profiles &amp; Process Helper</span>
+              <span class="suite-tab-sub">1-click toggle/restore &amp; single-player rules</span>
+            </button>
+            <button type="button" class="suite-tab" data-tab="audit" role="tab">
+              <span class="suite-tab-title">Known Fixes &amp; Windows Audit</span>
+              <span class="suite-tab-sub">Curated DB, shader cache &amp; OS toggles</span>
+            </button>
+          </div>
+
+          <!-- Panel 1 -->
+          <div class="suite-panel active" data-panel="capture">
+            <div>
+              <h3>In-Game PresentMon Capture &amp; Smart RTSS Caps</h3>
+              <p>Trigger timed 30s–300s captures with a global <code class="mono">F9</code> hotkey and subtle audio start/stop beeps — no Alt-Tabbing required. Smoothy FPS auto-detects your active game executable while filtering out browsers, launchers, and Windows shell processes.</p>
+              <ul class="bullet-list">
+                <li><span class="bullet-check">✓</span>One-click official <code class="mono">GameTechDev/PresentMon</code> auto-downloader into <code class="mono">./bin/PresentMon.exe</code></li>
+                <li><span class="bullet-check">✓</span>Computes Avg FPS, Median, Jitter StdDev, 1% Low (P99), 0.1% Low (P99.9), Minor/Severe stutters, and CPU vs. GPU-Bound %</li>
+                <li><span class="bullet-check">✓</span>Hardware-accelerated ScottPlot 5 timeline with 2x/3x median hitch lines &amp; 1-click Apply/Reset RTSS caps</li>
+              </ul>
+            </div>
+            <div class="mini-metrics">
+              <div class="mini-card"><small>Ultra-Flat Tier</small><strong style="color: var(--emerald);">1000 / P99.3</strong><small>Clamped to Hz - 3</small></div>
+              <div class="mini-card"><small>Balanced Tier</small><strong style="color: var(--cyan);">1000 / P98.5</strong><small>Best latency + pacing</small></div>
+              <div class="mini-card"><small>Max Sustained</small><strong style="color: var(--purple);">1000 / P95.0</strong><small>High FPS ceiling</small></div>
+            </div>
+          </div>
+
+          <!-- Panel 2 -->
+          <div class="suite-panel" data-panel="stutter">
+            <div>
+              <h3>Parallel 10 Hz Stutter Root-Cause Attribution</h3>
+              <p>Why did that 45 ms spike happen? During every capture, Smoothy FPS samples Win32 process I/O, page faults, PDH dedicated GPU VRAM, and per-process background CPU at 10 Hz, aligning every hitch to its ±150 ms window.</p>
+              <ul class="bullet-list">
+                <li><span class="bullet-check">✓</span><strong>VRAM Pressure:</strong> Flags dedicated VRAM ≥ 90% of detected GPU capacity via <code class="mono">\GPU Process Memory(*)\Dedicated Usage</code></li>
+                <li><span class="bullet-check">✓</span><strong>Asset Streaming / Drive I/O:</strong> Catches target disk read spikes ≥ 25 MB/s and page-fault bursts</li>
+                <li><span class="bullet-check">✓</span><strong>Background CPU Contention:</strong> Flags ≥ 15% background spikes and names the exact culprit <code class="mono">.exe</code></li>
+                <li><span class="bullet-check">✓</span><strong>Plain-English Cap Verdict:</strong> Tells you immediately if an RTSS cap will flatten pacing or if shader/VRAM hitches need fixing first</li>
+              </ul>
+            </div>
+            <div class="mini-metrics">
+              <div class="mini-card"><small>Telemetry Cadence</small><strong style="color: var(--cyan);">10 Hz</strong><small>100 ms synchronized</small></div>
+              <div class="mini-card"><small>Alignment Window</small><strong style="color: var(--amber);">±150 ms</strong><small>Per stutter frame</small></div>
+              <div class="mini-card"><small>VRAM Detection</small><strong style="color: var(--emerald);">64-bit Reg</strong><small>Accurate &gt;4 GB GPUs</small></div>
+            </div>
+          </div>
+
+          <!-- Panel 3 -->
+          <div class="suite-panel" data-panel="compare">
+            <div>
+              <h3>4-Run A/B Comparison, Multi-Pass Averaging &amp; Result Cards</h3>
+              <p>Every capture is persisted as structured JSON in <code class="mono">./runs/</code>. Overlay up to 4 saved runs on synchronized ScottPlot 5 Timeline and Percentile Tail Curve (50th–99.9th) charts with automated % delta tables.</p>
+              <ul class="bullet-list">
+                <li><span class="bullet-check">✓</span>Combine 2–4 captures of the same game into a single statistically averaged multi-pass baseline</li>
+                <li><span class="bullet-check">✓</span>Inspect side-by-side % deltas for Avg FPS, 1% Low, 0.1% Low, Jitter StdDev, and Stutters/Min</li>
+                <li><span class="bullet-check">✓</span>Export clean CSV reports or watermark-free 1280×760 dark PNG Result Cards for Discord/Reddit</li>
+              </ul>
+            </div>
+            <div class="mini-metrics">
+              <div class="mini-card"><small>Simultaneous Overlay</small><strong style="color: var(--cyan);">Up to 4 Runs</strong><small>Timeline + P50–P99.9</small></div>
+              <div class="mini-card"><small>Multi-Pass Baseline</small><strong style="color: var(--emerald);">2–4 Captures</strong><small>Eliminates run noise</small></div>
+              <div class="mini-card"><small>PNG Result Card</small><strong style="color: var(--purple);">Watermark-Free</strong><small>Plot + metrics + causes</small></div>
+            </div>
+          </div>
+
+          <!-- Panel 4 -->
+          <div class="suite-panel" data-panel="tweaks">
+            <div>
+              <h3>Guided 2-Pass A/B Tweak Tester &amp; UE4/UE5 Engine.ini Optimizer</h3>
+              <p>Test Unreal Engine tweaks scientifically: Baseline Run → Auto-Backup &amp; Apply Safe Tweaks → Post-Tweak Run → Automated Keep/Revert Verdict.</p>
+              <ul class="bullet-list">
+                <li><span class="bullet-check">✓</span>Auto-scans <code class="mono">%LOCALAPPDATA%</code> for UE4/UE5 <code class="mono">Engine.ini</code> files and always writes timestamped <code class="mono">.bak</code> backups to <code class="mono">./backups/</code> first</li>
+                <li><span class="bullet-check">✓</span>Includes safe presets: <code class="mono">bSmoothFrameRate=False</code>, Async Shader Cache, dynamic 50% VRAM <code class="mono">r.Streaming.PoolSize</code>, <code class="mono">s.AsyncLoadingTimeLimit=2.0</code>, and GC interval tuning</li>
+                <li><span class="bullet-check">✓</span>1-click Restore Original Backup if the automated verdict detects a regression</li>
+              </ul>
+            </div>
+            <div class="mini-metrics">
+              <div class="mini-card"><small>Safety First</small><strong style="color: var(--emerald);">Auto .bak</strong><small>1-click byte-exact restore</small></div>
+              <div class="mini-card"><small>Texture Pool</small><strong style="color: var(--cyan);">50% VRAM</strong><small>Calculated for your GPU</small></div>
+              <div class="mini-card"><small>Verdict Engine</small><strong style="color: var(--amber);">Keep / Revert</strong><small>Weighted 1%L + Jitter</small></div>
+            </div>
+          </div>
+
+          <!-- Panel 5 -->
+          <div class="suite-panel" data-panel="profiles">
+            <div>
+              <h3>Game Profiles, RTSS Manager &amp; Single-Player Process Helper</h3>
+              <p>Keep every game's verified RTSS cap, tweaks, and notes organized with a 1-click <strong>Activate / Restore Original</strong> switch, plus an opt-in single-player watcher.</p>
+              <ul class="bullet-list">
+                <li><span class="bullet-check">✓</span>Directly edits RTSS <code class="mono">&lt;GameExe&gt;.cfg</code> profiles (cloning <code class="mono">ProfileTemplates\Global</code> automatically if missing)</li>
+                <li><span class="bullet-check">✓</span>Optional High Priority, Core-Group Pinning, and background app throttling for explicitly whitelisted single-player games only</li>
+                <li><span class="bullet-check">✓</span>Automatically reverts every priority and affinity change the moment the game exits</li>
+              </ul>
+            </div>
+            <div class="mini-metrics">
+              <div class="mini-card"><small>RTSS Precision</small><strong style="color: var(--cyan);">LimitDenom=1</strong><small>Per-exe .cfg profiles</small></div>
+              <div class="mini-card"><small>Auto-Revert</small><strong style="color: var(--emerald);">On Exit</strong><small>Zero lingering changes</small></div>
+              <div class="mini-card"><small>Anti-Cheat Check</small><strong style="color: var(--rose);">Hard-Blocked</strong><small>Static + folder scan</small></div>
+            </div>
+          </div>
+
+          <!-- Panel 6 -->
+          <div class="suite-panel" data-panel="audit">
+            <div>
+              <h3>Known Game Fixes Database &amp; Windows 11 Smoothness Audit</h3>
+              <p>Browse curated per-game stutter guides (DXVK wrappers, shader cache rebuilds, UE4/UE5 configs) and audit Windows settings that quietly hurt 1% lows.</p>
+              <ul class="bullet-list">
+                <li><span class="bullet-check">✓</span>Built-in DirectX, NVIDIA, AMD, and Intel shader cache size scanner &amp; 1-click cleanup helper</li>
+                <li><span class="bullet-check">✓</span>Audit &amp; safely toggle Power Plan, DWM MPO (<code class="mono">OverlayTestMode</code>), Xbox GameDVR, OS VRR (<code class="mono">VRROptimizeEnable</code>), Game Mode, and inspect HVCI status</li>
+                <li><span class="bullet-check">✓</span>Live background process scanner flagging any process using <strong>&gt;2% CPU</strong> or <strong>&gt;800 MB RAM</strong></li>
+              </ul>
+            </div>
+            <div class="mini-metrics">
+              <div class="mini-card"><small>Curated Fixes</small><strong style="color: var(--cyan);">12+ Titles</strong><small>Local searchable JSON</small></div>
+              <div class="mini-card"><small>OS Audit Checks</small><strong style="color: var(--emerald);">6 Core Checks</strong><small>Safe 1-click toggles</small></div>
+              <div class="mini-card"><small>Live Scanner</small><strong style="color: var(--amber);">&gt;2% / &gt;800MB</strong><small>Instant culprit list</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Anti-Cheat Safety & Transparency -->
+    <section id="safety">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Safety &amp; Transparency</span>
+          <h2>Strict Anti-Cheat Guardrail. Zero Guessing.</h2>
+          <p>Smoothy FPS separates safe read-only telemetry &amp; RTSS config caps from process-level tweaks so competitive accounts stay protected.</p>
+        </div>
+
+        <div class="safety-grid">
+          <div class="safety-card safe">
+            <h3 style="color: var(--emerald); margin-top: 0;">Always Safe on Every Game</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 16px;">Read-only Windows ETW tracing and standard configuration files — no DLL injection, no memory tampering, no anti-cheat conflicts.</p>
+            <ul class="bullet-list">
+              <li><span class="bullet-check">✓</span>Intel PresentMon ETW frame-time capture</li>
+              <li><span class="bullet-check">✓</span>10 Hz system I/O, VRAM PDH, and background CPU monitoring</li>
+              <li><span class="bullet-check">✓</span>RTSS <code class="mono">.cfg</code> per-game FPS cap writes (<code class="mono">RefreshRate - 3</code>)</li>
+              <li><span class="bullet-check">✓</span>Multi-run comparison, CSV export, PNG cards &amp; Windows Audit</li>
+            </ul>
+          </div>
+
+          <div class="safety-card guarded">
+            <h3 style="color: #fca5a5; margin-top: 0;">Strictly Blocked on Anti-Cheat Titles</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 12px;">Process priority and CPU-affinity rules are <strong>opt-in single-player only</strong>, blocked both by an explicit blocklist and by scanning game folders for anti-cheat directories/DLLs:</p>
+            <div class="pill-list">
+              <span class="pill-code">VALORANT-Win64-Shipping.exe</span>
+              <span class="pill-code">vgc.exe</span>
+              <span class="pill-code">EasyAntiCheat</span>
+              <span class="pill-code">BEService.exe</span>
+              <span class="pill-code">RainbowSix.exe</span>
+              <span class="pill-code">Discovery.exe</span>
+              <span class="pill-code">bf6.exe</span>
+              <span class="pill-code">cs2.exe</span>
+              <span class="pill-code">r5apex.exe</span>
+              <span class="pill-code">RustClient.exe</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Quick Start -->
+    <section id="quickstart">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Quick Start</span>
+          <h2>From Micro-Stutter to Flat Pacing in 3 Steps</h2>
+          <p>No complex setup scripts, no OS modifications, no permanent background services.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="card">
+            <span class="step-num">STEP 01</span>
+            <h3>Extract &amp; Fetch PresentMon</h3>
+            <p>Unzip <code class="mono">SmoothyFPS-v1.0.0-win-x64.zip</code>, launch <code class="mono">SmoothyFPS.exe</code> as Administrator, and click <strong>Install / Update PresentMon</strong> once to grab Intel's official CLI.</p>
+          </div>
+          <div class="card">
+            <span class="step-num">STEP 02</span>
+            <h3>Press F9 In-Game to Capture</h3>
+            <p>Jump into your game and hit <code class="mono">F9</code>. Smoothy FPS plays a short start/stop tone, captures 60 seconds of real ETW frames + 10 Hz system telemetry, and diagnoses every stutter.</p>
+          </div>
+          <div class="card">
+            <span class="step-num">STEP 03</span>
+            <h3>Apply Cap &amp; A/B Verify</h3>
+            <p>Click <strong>Apply Cap to RTSS</strong> on your preferred VRR-clamped tier, run a second capture, and compare your before/after 1% Lows and Percentile Tail Curve side-by-side.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download">
+      <div class="container">
+        <div class="download-box">
+          <div>
+            <span class="section-tag">Free Standalone Release</span>
+            <h2>Download Smoothy FPS v1.0.0</h2>
+            <p>Self-contained Windows 11 (x64) package — includes the standalone executable, curated <code class="mono">known_fixes.json</code> database, and quick-start guide. No .NET installation required.</p>
+
+            <div class="hero-cta-row" style="margin-bottom: 8px;">
+              <a href="https://github.com/TommyStan/SmoothyFPS/releases/download/v1.0.0/SmoothyFPS-v1.0.0-win-x64.zip" class="btn btn-primary btn-lg">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download SmoothyFPS-v1.0.0-win-x64.zip (69.7 MB)
+              </a>
+            </div>
+
+            <div class="checksum-box">
+              <div class="checksum-top">
+                <span>SHA-256 Checksum</span>
+                <button type="button" id="copyShaBtn" class="copy-btn">Copy SHA-256</button>
+              </div>
+              <div id="sha256Value" class="checksum-hash">B30DE59A7E74783B837C37C6368DB48D31D7B8C04306F739C7796013E35E2803</div>
+            </div>
+          </div>
+
+          <div class="req-card">
+            <h4>Release Specifications</h4>
+            <div class="req-row"><span>Version</span><strong>v1.0.0 (Stable)</strong></div>
+            <div class="req-row"><span>Platform</span><strong>Windows 11 / 10 (64-bit)</strong></div>
+            <div class="req-row"><span>Package Type</span><strong>Self-Contained ZIP (Portable)</strong></div>
+            <div class="req-row"><span>File Size</span><strong>69.7 MB</strong></div>
+            <div class="req-row"><span>Runtime Needed</span><strong>None (Bundled .NET 8)</strong></div>
+            <div class="req-row"><span>Optional Companion</span><strong>RivaTuner Statistics Server</strong></div>
+            <div class="req-row"><span>Permissions</span><strong>Administrator (ETW + RTSS)</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Why does Windows SmartScreen show a warning on first launch?</summary>
+            <p>Independent Windows utilities without an expensive commercial EV code-signing certificate trigger Windows Defender SmartScreen's "Windows protected your PC" dialog by default. You can verify the file integrity using the SHA-256 checksum above, then click <strong>More info → Run anyway</strong>.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why does Smoothy FPS request Administrator privileges?</summary>
+            <p>Two core Windows features require elevation: Intel's <strong>PresentMon</strong> reads Windows ETW kernel presentation events, and writing per-game <code class="mono">.cfg</code> profiles to <code class="mono">C:\Program Files (x86)\RivaTuner Statistics Server\Profiles</code> requires Administrator write permission.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why are recommended FPS caps clamped to RefreshRate - 3?</summary>
+            <p>On G-Sync and FreeSync (VRR) displays, letting frame rates hit or exceed your monitor's maximum refresh rate causes VRR to disengage, triggering either V-Sync input lag spikes or screen tearing. Clamping to <code class="mono">Hz - 3</code> keeps every frame cleanly inside the VRR window (and can be toggled off anytime).</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does Smoothy FPS run in the background or hurt my gaming FPS?</summary>
+            <p>No. Smoothy FPS does not install any startup service or background driver. When you aren't actively running a timed capture (or once you close the app), it uses zero CPU, GPU, or RAM — your applied RTSS <code class="mono">.cfg</code> caps remain active directly inside RTSS.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Are Engine.ini tweaks and Game Profiles reversible?</summary>
+            <p>Yes. Before modifying any Unreal Engine <code class="mono">Engine.ini</code>, Smoothy FPS automatically writes a timestamped <code class="mono">.bak</code> copy into <code class="mono">./backups/</code> and provides a 1-click <strong>Restore Original Backup</strong> button. Game Profiles also store your previous RTSS cap for 1-click restoration.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="brand" style="font-size: 0.96rem;">
+        <img src="assets/app_icon.png" alt="" style="width: 26px; height: 26px;" />
+        <span>Smoothy FPS</span>
+      </div>
+      <div>Empirical frame-time diagnostics powered by Intel PresentMon &amp; RTSS.</div>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#safety">Safety</a>
+        <a href="#download">Download</a>
+        <a href="https://github.com/TommyStan/SmoothyFPS" target="_blank" rel="noopener">GitHub</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
