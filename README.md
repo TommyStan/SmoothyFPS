@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/app_icon.png" alt="Smoothy FPS Logo" width="110" height="110" />
+<img src="assets/cover.png" alt="Smoothy FPS Cover Banner" width="100%" />
 
 # Smoothy FPS
 
@@ -10,15 +10,25 @@ Empirical Windows 11 frame-time analyzer, 10 Hz stutter root-cause diagnostic to
 
 [![Official Website](https://img.shields.io/badge/Website-tommystan.github.io%2FSmoothyFPS-38bdf8?style=for-the-badge)](https://tommystan.github.io/SmoothyFPS/)
 [![Download v1.0.0](https://img.shields.io/badge/Download-v1.0.0%20(Win11%20x64)-22c55e?style=for-the-badge)](https://github.com/TommyStan/SmoothyFPS/releases/download/v1.0.0/SmoothyFPS-v1.0.0-win-x64.zip)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2011%20%2F%2010%20x64-0f172a?style=for-the-badge)](#download--verification)
+[![Watch 30s Promo](https://img.shields.io/badge/Watch-30s%20Promo%20Video-a855f7?style=for-the-badge)](https://tommystan.github.io/SmoothyFPS/#promo)
 [![Anti-Cheat Safe](https://img.shields.io/badge/Anti--Cheat-Guardrail%20Enabled-22c55e?style=for-the-badge)](#anti-cheat-safety--transparency)
 
 </div>
 
 ---
 
+## 30-Second Promo Video & App Preview
+
+> **[▶ Watch the 30-Second Promo Video (with Music) on the Live Website](https://tommystan.github.io/SmoothyFPS/#promo)** · **[Direct MP4 Download](https://tommystan.github.io/SmoothyFPS/assets/promo.mp4)**
+
 <p align="center">
-  <img src="assets/preview.png" alt="Smoothy FPS — Live Capture, VRR Cap Tiers, Frame-Time Timeline, and 10 Hz Stutter Attribution" width="100%" />
+  <a href="https://tommystan.github.io/SmoothyFPS/#promo">
+    <img src="assets/preview.png" alt="Smoothy FPS — Live Capture, VRR Cap Tiers, Frame-Time Timeline, and 10 Hz Stutter Attribution (Click to watch 30s video)" width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  <img src="assets/showcase.png" alt="Smoothy FPS Showcase Card" width="460" />
 </p>
 
 ---
