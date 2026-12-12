@@ -125,7 +125,7 @@
         { ms: 16.67, label: "16.7 ms (60 FPS)" },
         { ms: 25, label: "25 ms" }
       ];
-      ctx.font = `${Math.round(w / 52)}px "JetBrains Mono", Consolas, monospace`;
+      ctx.font = `${Math.max(10, Math.round(w / 46))}px "JetBrains Mono", Consolas, monospace`;
       gridLines.forEach((g) => {
         const y = padTop + plotH - (g.ms / maxMs) * plotH;
         ctx.strokeStyle = "rgba(148, 163, 184, 0.12)";
@@ -219,6 +219,34 @@
       suitePanels.forEach((p) => p.classList.toggle("active", p.dataset.panel === target));
     });
   });
+
+  // Mobile Hamburger Drawer
+  const menuBtn = document.getElementById("mobileMenuBtn");
+  const mobileMenu = document.getElementById("mobileMenu");
+  if (menuBtn && mobileMenu) {
+    const closeMenu = () => {
+      menuBtn.setAttribute("aria-expanded", "false");
+      mobileMenu.hidden = true;
+    };
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = menuBtn.getAttribute("aria-expanded") === "true";
+      menuBtn.setAttribute("aria-expanded", String(!isOpen));
+      mobileMenu.hidden = isOpen;
+    });
+
+    mobileMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeMenu();
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 980) closeMenu();
+    });
+  }
 
   // Copy SHA-256 button
   const copyBtn = document.getElementById("copyShaBtn");
